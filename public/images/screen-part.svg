@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="spbg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F4F7"/>
+      <stop offset="100%" stop-color="#E2E8EE"/>
+    </linearGradient>
+    <linearGradient id="oled" x1="190" y1="60" x2="410" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C2438"/>
+      <stop offset="100%" stop-color="#175D73"/>
+    </linearGradient>
+    <filter id="sh8" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#14181F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#spbg)"/>
+  <g filter="url(#sh8)">
+    <!-- OLED replacement panel -->
+    <rect x="200" y="54" width="200" height="330" rx="28" fill="#13171F" stroke="#5E6A7D" stroke-width="2"/>
+    <rect x="209" y="63" width="182" height="312" rx="22" fill="url(#oled)"/>
+    <!-- Subtle diagonal sheen -->
+    <path d="M209 140 L340 63 L391 63 L209 220 Z" fill="#FFFFFF" fill-opacity="0.09"/>
+    <!-- Flex connector ribbon -->
+    <path d="M286 384 V416 H328 V398" stroke="#C86D2D" stroke-width="14" stroke-linecap="square" fill="none"/>
+    <rect x="316" y="392" width="24" height="14" rx="2" fill="#D4AF37"/>
+  </g>
+</svg>

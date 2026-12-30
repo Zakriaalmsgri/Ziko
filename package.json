@@ -1,0 +1,28 @@
+{
+  "name": "top-phone-store",
+  "version": "1.0.0",
+  "description": "موقع توب فون المتكامل للهواتف الذكية والإكسسوارات والصيانة والبرمجة مع قاعدة بيانات ولوحة تحكم وتهيئة قوقل",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/verify.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "top-phone",
+    "yemen",
+    "dhamar",
+    "mobile-store",
+    "ecommerce",
+    "sqlite",
+    "postgresql"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

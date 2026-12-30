@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة إدارة توب فون | Top Phone Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/images/logo.svg" alt="توب فون">
+        <div>
+          <h1>لوحة إدارة توب فون</h1>
+          <p>ذمار - خط رداع - مدخل بيت المحافظ</p>
+        </div>
+      </div>
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-user">اسم المستخدم</label>
+          <input type="text" id="login-user" required value="admin" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="login-pass">كلمة المرور</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="أدخل كلمة المرور">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">دخول لوحة الإدارة</button>
+      </form>
+      <div id="login-error" class="alert-error hidden"></div>
+      <p class="login-hint">
+        بيانات الدخول الافتراضية عند التشغيل الأول: المستخدم <code>admin</code> وكلمة المرور <code>TopPhone@2026</code> (يرجى تغييرها من الإعدادات بعد النشر).
+      </p>
+      <a href="/" class="back-link">العودة إلى واجهة المتجر</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard View -->
+  <div id="admin-app" class="admin-shell hidden">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="/images/logo.svg" alt="توب فون">
+        <div>
+          <strong>توب فون</strong>
+          <span>إدارة المتجر وقوقل</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="admin-nav">
+        <button type="button" class="nav-btn active" data-tab="overview">نظرة عامة والإعلانات</button>
+        <button type="button" class="nav-btn" data-tab="products">المنتجات والمخزون</button>
+        <button type="button" class="nav-btn" data-tab="orders">طلبات الشراء</button>
+        <button type="button" class="nav-btn" data-tab="bookings">تذاكر الصيانة والبرمجة</button>
+        <button type="button" class="nav-btn" data-tab="promos">أكواد الخصم والرسائل</button>
+        <button type="button" class="nav-btn" data-tab="settings">إعدادات المتجر وقوقل</button>
+        <button type="button" class="nav-btn" data-tab="google-ads">حزمة النشر وإعلانات قوقل</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="btn btn-secondary btn-full">معاينة الموقع</a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-full">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <h2 id="tab-title">نظرة عامة والإعلانات</h2>
+        <div class="admin-user-chip">مرحباً، <strong id="admin-username">admin</strong></div>
+      </header>
+
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="panel-card">
+          <h3>أداء الحملات الإعلانية ومصادر الزيارات (UTM Tracking)</h3>
+          <p class="muted">يتم تتبع الزيارات والطلبات الواردة من روابط إعلانات قوقل عبر معاملات <code>utm_source</code> و <code>utm_campaign</code> تلقائياً.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المصدر (Source)</th>
+                  <th>اسم الحملة (Campaign)</th>
+                  <th>إجمالي التفاعلات</th>
+                  <th>التحويلات (طلبات / صيانة)</th>
+                </tr>
+              </thead>
+              <tbody id="campaigns-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="tab-panel hidden">
+        <div class="panel-header-actions">
+          <button type="button" id="new-product-btn" class="btn btn-primary">+ إضافة منتج جديد</button>
+        </div>
+
+        <div id="product-form-card" class="panel-card hidden">
+          <h3 id="product-form-title">إضافة منتج جديد</h3>
+          <form id="product-form" class="form-grid">
+            <input type="hidden" id="prd-id">
+            <div class="field">
+              <label for="prd-name">اسم المنتج</label>
+              <input type="text" id="prd-name" required>
+            </div>
+            <div class="field">
+              <label for="prd-category">القسم</label>
+              <select id="prd-category" required></select>
+            </div>
+            <div class="field">
+              <label for="prd-brand">الماركة</label>
+              <input type="text" id="prd-brand" required placeholder="Apple / Samsung / Xiaomi / Anker">
+            </div>
+            <div class="field">
+              <label for="prd-condition">الحالة</label>
+              <select id="prd-condition">
+                <option value="new">جديد</option>
+                <option value="used">مستعمل مضمون</option>
+                <option value="accessory">إكسسوار أصلي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prd-price">السعر (ر.ي)</label>
+              <input type="number" id="prd-price" required min="0">
+            </div>
+            <div class="field">
+              <label for="prd-old-price">السعر قبل الخصم (اختياري)</label>
+              <input type="number" id="prd-old-price" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="prd-stock">الكمية المتوفرة</label>
+              <input type="number" id="prd-stock" required min="0" value="1">
+            </div>
+            <div class="field">
+              <label for="prd-storage">السعة / المواصفة</label>
+              <input type="text" id="prd-storage" placeholder="256GB / 65W">
+            </div>
+            <div class="field">
+              <label for="prd-color">اللون</label>
+              <input type="text" id="prd-color" placeholder="تيتانيوم / أسود">
+            </div>
+            <div class="field">
+              <label for="prd-warranty">الضمان</label>
+              <input type="text" id="prd-warranty" placeholder="ضمان 6 أشهر">
+            </div>
+            <div class="field">
+              <label for="prd-image">صورة المنتج</label>
+              <select id="prd-image">
+                <option value="/images/iphone-pro.svg">صورة آيفون برو</option>
+                <option value="/images/iphone-used.svg">صورة آيفون مستعمل</option>
+                <option value="/images/samsung-ultra.svg">صورة سامسونج الترا</option>
+                <option value="/images/redmi-pro.svg">صورة شاومي / أندرويد</option>
+                <option value="/images/charger-gan.svg">صورة شاحن وكيبل</option>
+                <option value="/images/airpods-pro.svg">صورة سماعة لاسلكية</option>
+                <option value="/images/powerbank.svg">صورة باور بانك</option>
+                <option value="/images/screen-part.svg">صورة شاشة / قطعة غيار</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prd-featured">تمييز بالصفحة الأولى</label>
+              <select id="prd-featured">
+                <option value="1">نعم - منتج مميز</option>
+                <option value="0">عادي</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="prd-desc">الوصف</label>
+              <textarea id="prd-desc" rows="2"></textarea>
+            </div>
+            <div class="span-2 form-actions">
+              <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+              <button type="button" id="cancel-product-btn" class="btn btn-secondary">إلغاء</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>القسم</th>
+                  <th>السعر</th>
+                  <th>المخزون</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="tab-panel hidden">
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل والهاتف</th>
+                  <th>الأصناف</th>
+                  <th>الإجمالي</th>
+                  <th>الحالة والملاحظات</th>
+                  <th>تحديث</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Bookings Tab -->
+      <section id="tab-bookings" class="tab-panel hidden">
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم التذكرة</th>
+                  <th>العميل والهاتف</th>
+                  <th>الجهاز والخدمة</th>
+                  <th>التكلفة التقديرية</th>
+                  <th>الحالة والملاحظات</th>
+                  <th>تحديث</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Promos & Messages Tab -->
+      <section id="tab-promos" class="tab-panel hidden">
+        <div class="panel-card">
+          <h3>إنشاء كود خصم جديد</h3>
+          <form id="promo-form" class="inline-form">
+            <input type="text" id="pr-code" required placeholder="مثال: EID20">
+            <select id="pr-type">
+              <option value="percent">نسبة مئوية (%)</option>
+              <option value="fixed">مبلغ ثابت (ر.ي)</option>
+            </select>
+            <input type="number" id="pr-val" required min="1" placeholder="القيمة">
+            <input type="number" id="pr-min" min="0" value="0" placeholder="الحد الأدنى للطلب">
+            <button type="submit" class="btn btn-primary">إضافة كود</button>
+          </form>
+          <div class="table-wrap" style="margin-top:1rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكود</th>
+                  <th>الخصم</th>
+                  <th>الحد الأدنى</th>
+                  <th>مرات الاستخدام</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="promos-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>رسائل واستفسارات العملاء</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم والهاتف</th>
+                  <th>الموضوع</th>
+                  <th>الرسالة</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="messages-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Store & Google Settings Tab -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="panel-card">
+          <h3>إعدادات المتجر وربط قوقل (SEO + Analytics + Google Ads)</h3>
+          <form id="settings-form" class="form-grid">
+            <div class="field">
+              <label for="st-name">اسم المتجر</label>
+              <input type="text" id="st-name">
+            </div>
+            <div class="field">
+              <label for="st-phone">رقم الهاتف</label>
+              <input type="text" id="st-phone">
+            </div>
+            <div class="field">
+              <label for="st-whatsapp">رقم الواتساب (مع رمز الدولة)</label>
+              <input type="text" id="st-whatsapp" placeholder="967776555159">
+            </div>
+            <div class="field">
+              <label for="st-address">العنوان</label>
+              <input type="text" id="st-address">
+            </div>
+            <div class="field span-2">
+              <label for="st-hours">ساعات العمل</label>
+              <input type="text" id="st-hours">
+            </div>
+            <div class="field">
+              <label for="st-gsc">رمز التحقق Google Search Console (meta content)</label>
+              <input type="text" id="st-gsc" placeholder="مثال: abcd1234xyz...">
+            </div>
+            <div class="field">
+              <label for="st-ga">معرف إحصائيات قوقل GA4 (Measurement ID)</label>
+              <input type="text" id="st-ga" placeholder="G-XXXXXXXXXX">
+            </div>
+            <div class="field">
+              <label for="st-ads">معرف إعلانات قوقل Google Ads Tag ID</label>
+              <input type="text" id="st-ads" placeholder="AW-XXXXXXXXX">
+            </div>
+            <div class="field">
+              <label for="st-ads-label">رمز التحويل (Conversion Label)</label>
+              <input type="text" id="st-ads-label" placeholder="اختياري — لتتبع الطلبات كتحويل">
+            </div>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>تغيير كلمة مرور المدير</h3>
+          <form id="password-form" class="inline-form">
+            <input type="password" id="pw-current" required placeholder="كلمة المرور الحالية">
+            <input type="password" id="pw-new" required minlength="6" placeholder="كلمة المرور الجديدة">
+            <button type="submit" class="btn btn-secondary">تحديث كلمة المرور</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Google Launch & Ads Kit Tab -->
+      <section id="tab-google-ads" class="tab-panel hidden">
+        <div class="panel-card">
+          <h3>1. فحص الجاهزية للنشر على قوقل (Google Search Console)</h3>
+          <p class="muted">الموقع مجهز تلقائياً بملفات الفهرسة والبيانات المنظمة (Schema.org). بعد رفع الموقع على رابط عام (مثل Render أو دومينك الخاص):</p>
+          <div class="seo-links-box">
+            <div>
+              <strong>رابط خريطة الموقع (Sitemap):</strong>
+              <code id="sitemap-url-preview"></code>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="sitemap-url-preview">نسخ</button>
+            </div>
+            <div>
+              <strong>رابط ملف الروبوتات (Robots.txt):</strong>
+              <code id="robots-url-preview"></code>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="robots-url-preview">نسخ</button>
+            </div>
+          </div>
+          <ol class="steps-list">
+            <li>ادخل إلى <strong>Google Search Console</strong> وأضف رابط موقعك العام.</li>
+            <li>اختر طريقة التحقق <strong>HTML Tag</strong> وانسخ كود <code>content="..."</code> وضعه في تبويب <strong>إعدادات المتجر وقوقل</strong> هنا.</li>
+            <li>أرسل رابط <code>sitemap.xml</code> في قسم Sitemaps داخل Search Console ليتم أرشفة جميع الهواتف والصفحات.</li>
+            <li>أنشئ ملف نشاط تجاري مجاني في <strong>Google Business Profile</strong> باسم <strong>توب فون - ذمار خط رداع مدخل بيت المحافظ</strong> ورقم <strong>776555159</strong> لتظهر على خرائط قوقل مجاناً.</li>
+          </ol>
+        </div>
+
+        <div class="panel-card">
+          <h3>2. حزمة حملات Google Ads الجاهزة للنسخ (توب فون — ذمار)</h3>
+          <div class="ads-kit-grid">
+            <div class="ad-card">
+              <h4>الحملة الأولى: بيع الجوالات والإكسسوارات (ذمار واليمن)</h4>
+              <p class="muted">الرابط الإعلاني مع التتبع التلقائي:</p>
+              <div class="copy-row">
+                <code id="ad-url-sales"></code>
+                <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="ad-url-sales">نسخ الرابط</button>
+              </div>
+              <p class="muted" style="margin-top:0.8rem;">العناوين المقترحة (انسخها في Google Ads):</p>
+              <pre id="ad-copy-sales">توب فون ذمار | أحدث الجوالات
+هواتف جديدة ومستعملة مضمونة
+إكسسوارات وشواحن أنكر أصلية
+أسعار منافسة بالريال اليمني
+اطلب الآن — استلام أو توصيل
+
+الوصف 1:
+توب فون في ذمار - خط رداع: آيفون وسامسونج وشاومي بضمان فحص مكتوب وشواحن أصلية. تواصل 776555159.
+الوصف 2:
+عروض توب فون على الجوالات الجديدة والمستعملة النظيفة مع كود خصم TOP10. احجز جهازك الآن.</pre>
+              <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy-target="ad-copy-sales">نسخ نصوص الإعلان الأول</button>
+            </div>
+
+            <div class="ad-card">
+              <h4>الحملة الثانية: صيانة وبرمجة الهواتف في ذمار</h4>
+              <p class="muted">الرابط الإعلاني مع التتبع التلقائي:</p>
+              <div class="copy-row">
+                <code id="ad-url-repair"></code>
+                <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="ad-url-repair">نسخ الرابط</button>
+              </div>
+              <p class="muted" style="margin-top:0.8rem;">العناوين المقترحة:</p>
+              <pre id="ad-copy-repair">مركز توب فون لصيانة الجوالات
+صيانة شاشات وبطاريات أصلية
+برمجة وفك شفرات شبكة اليمن
+تخطي حسابات وتعريب فوري
+ذمار خط رداع — اتصل 776555159
+
+الوصف 1:
+أسرع مركز صيانة وبرمجة جوالات في ذمار. تبديل شاشات أصلية، لحام ميكروسكوب، وتفعيل 4G. احجز تذكرتك الآن.
+الوصف 2:
+توب فون ذمار - مدخل بيت المحافظ: صيانة فورية وبرمجة شاملة لجميع الأجهزة مع إمكانية تتبع جهازك أونلاين.</pre>
+              <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy-target="ad-copy-repair">نسخ نصوص الإعلان الثاني</button>
+            </div>
+          </div>
+
+          <div style="margin-top:1.2rem;">
+            <h4>الكلمات المفتاحية المقترحة (Keywords) والكلمات المستبعدة</h4>
+            <pre id="ad-keywords">الكلمات المستهدفة (Broad / Phrase Match):
+"محل جوالات ذمار" ، "اسعار الجوالات في اليمن" ، "توب فون ذمار" ، "صيانة جوالات ذمار" ، "برمجة هواتف ذمار" ، "شراء ايفون ذمار" ، "تبديل شاشة ايفون ذمار" ، "فك شفرة يمن موبايل" ، "شواحن انكر الاصلية اليمن"
+
+الكلمات السلبية المستبعدة (Negative Keywords) لتوفير الميزانية:
+مجاني ، تحميل برنامج ، خلفيات ، رنات ، وظائف ، مستعمل تالف ، شرح يوتيوب</pre>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy-target="ad-keywords">نسخ الكلمات المفتاحية</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="admin-toast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
