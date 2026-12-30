@@ -67,7 +67,178 @@
     }
   }
 
+  function normalizePhoneLocal(phone = '') {
+    let digits = String(phone).replace(/\D+/g, '');
+    if (digits.startsWith('00967')) digits = digits.slice(5);
+    else if (digits.startsWith('967') && digits.length > 9) digits = digits.slice(3);
+    if (digits.startsWith('0') && digits.length === 10) digits = digits.slice(1);
+    return digits;
+  }
+
+  function handleStaticApi(url, options = {}) {
+    const snap = window.__STATIC_STORE_DATA__;
+    const method = String(options.method || 'GET').toUpperCase();
+    const body = options.body ? JSON.parse(options.body) : {};
+    const parsed = new URL(url, window.location.origin);
+    const pathname = parsed.pathname;
+
+    if (pathname === '/api/store') {
+      return {
+        settings: snap.settings,
+        categories: snap.categories,
+        services: snap.services,
+        brands: snap.brands,
+      };
+    }
+
+    if (pathname === '/api/products') {
+      const cat = parsed.searchParams.get('category');
+      const brand = parsed.searchParams.get('brand');
+      const search = (parsed.searchParams.get('search') || '').trim().toLowerCase();
+      const sort = parsed.searchParams.get('sort') || 'featured';
+      let list = snap.products.slice();
+      if (cat && cat !== 'all') list = list.filter((p) => p.category_slug === cat);
+      if (brand && brand !== 'all') list = list.filter((p) => p.brand === brand);
+      if (search) {
+        list = list.filter((p) =>
+          [p.name_ar, p.brand, p.description_ar, p.storage]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        );
+      }
+      if (sort === 'price_asc') list.sort((a, b) => a.price_yer - b.price_yer);
+      else if (sort === 'price_desc') list.sort((a, b) => b.price_yer - a.price_yer);
+      else if (sort === 'newest') list.sort((a, b) => b.id - a.id);
+      else list.sort((a, b) => b.featured - a.featured || b.id - a.id);
+      return { products: list };
+    }
+
+    if (pathname.startsWith('/api/products/')) {
+      const slug = decodeURIComponent(pathname.replace('/api/products/', ''));
+      const product = snap.products.find((p) => p.slug === slug);
+      if (!product) throw new Error('المنتج غير موجود');
+      const related = snap.products
+        .filter((p) => p.category_id === product.category_id && p.id !== product.id)
+        .slice(0, 3);
+      return { product, related };
+    }
+
+    if (pathname === '/api/promo/validate' && method === 'POST') {
+      const code = String(body.code || '').trim().toUpperCase();
+      const subtotal = Number(body.subtotal_yer || 0);
+      const promo = (snap.promo_codes || []).find((c) => c.code.toUpperCase() === code && c.active);
+      if (!promo) throw new Error('كود الخصم غير صالح أو منتهي');
+      if (subtotal < Number(promo.min_order_yer)) {
+        throw new Error(`الحد الأدنى لاستخدام الكود هو ${Number(promo.min_order_yer).toLocaleString('en-US')} ر.ي`);
+      }
+      const discount =
+        promo.discount_type === 'percent'
+          ? Math.round((subtotal * Number(promo.discount_value)) / 100)
+          : Math.min(subtotal, Number(promo.discount_value));
+      return {
+        valid: true,
+        code: promo.code,
+        discount_type: promo.discount_type,
+        discount_value: promo.discount_value,
+        discount_yer: discount,
+      };
+    }
+
+    if (pathname === '/api/orders' && method === 'POST') {
+      const cleanPhone = normalizePhoneLocal(body.customer_phone);
+      if (!body.customer_name || cleanPhone.length < 7 || !body.address) {
+        throw new Error('يرجى إكمال الاسم والهاتف والعنوان');
+      }
+      let subtotal = 0;
+      const items = (body.items || []).map((it) => {
+        const p = snap.products.find((x) => Number(x.id) === Number(it.product_id));
+        if (!p) throw new Error('أحد المنتجات غير متاح');
+        const qty = Math.max(1, Number(it.quantity || 1));
+        subtotal += p.price_yer * qty;
+        return { product_id: p.id, product_name: p.name_ar, unit_price_yer: p.price_yer, quantity: qty };
+      });
+      let discount = 0;
+      const code = String(body.promo_code || '').trim().toUpperCase();
+      const promo = (snap.promo_codes || []).find((c) => c.code.toUpperCase() === code && c.active);
+      if (promo && subtotal >= Number(promo.min_order_yer)) {
+        discount =
+          promo.discount_type === 'percent'
+            ? Math.round((subtotal * Number(promo.discount_value)) / 100)
+            : Math.min(subtotal, Number(promo.discount_value));
+      }
+      const total = Math.max(0, subtotal - discount);
+      const localOrders = JSON.parse(localStorage.getItem('topphone_local_orders') || '[]');
+      const orderCode = `TP-2026-${1002 + localOrders.length}`;
+      const orderRecord = {
+        order_code: orderCode,
+        customer_name: body.customer_name,
+        customer_phone: cleanPhone,
+        subtotal_yer: subtotal,
+        discount_yer: discount,
+        total_yer: total,
+        status: 'pending',
+        notes: 'تم حفظ الطلب محلياً — يرجى تأكيده عبر واتساب توب فون (776555159)',
+        items,
+      };
+      localOrders.push(orderRecord);
+      localStorage.setItem('topphone_local_orders', JSON.stringify(localOrders));
+      return { ok: true, order: orderRecord };
+    }
+
+    if (pathname === '/api/service-bookings' && method === 'POST') {
+      const cleanPhone = normalizePhoneLocal(body.customer_phone);
+      if (!body.customer_name || cleanPhone.length < 7 || !body.device_model) {
+        throw new Error('يرجى إدخال الاسم ورقم الهاتف وموديل الجهاز');
+      }
+      const matched = snap.services.find((s) => s.name_ar === body.service_name);
+      const localBookings = JSON.parse(localStorage.getItem('topphone_local_bookings') || '[]');
+      const ticketCode = `SRV-2026-${102 + localBookings.length}`;
+      const record = {
+        ticket_code: ticketCode,
+        customer_name: body.customer_name,
+        customer_phone: cleanPhone,
+        device_brand: body.device_brand,
+        device_model: body.device_model,
+        service_type: body.service_type,
+        service_name: body.service_name,
+        estimated_price_yer: matched ? matched.estimated_price_yer : 0,
+        status: 'received',
+        notes: 'تم التسجيل — يرجى إرسال التذكرة لواتساب المركز (776555159)',
+      };
+      localBookings.push(record);
+      localStorage.setItem('topphone_local_bookings', JSON.stringify(localBookings));
+      return { ok: true, booking: record };
+    }
+
+    if (pathname === '/api/track') {
+      const code = String(parsed.searchParams.get('code') || '').trim().toUpperCase();
+      const phone = normalizePhoneLocal(parsed.searchParams.get('phone') || '');
+      const localOrders = JSON.parse(localStorage.getItem('topphone_local_orders') || '[]');
+      const localBookings = JSON.parse(localStorage.getItem('topphone_local_bookings') || '[]');
+      const allOrders = [...(snap.sample_orders || []), ...localOrders];
+      const allBookings = [...(snap.sample_bookings || []), ...localBookings];
+      if (code.startsWith('SRV-')) {
+        const b = allBookings.find((x) => x.ticket_code.toUpperCase() === code && normalizePhoneLocal(x.customer_phone) === phone);
+        if (!b) throw new Error('لم يتم العثور على تذكرة مطابقة لهذه البيانات');
+        return { type: 'service', record: b };
+      }
+      const o = allOrders.find((x) => x.order_code.toUpperCase() === code && normalizePhoneLocal(x.customer_phone) === phone);
+      if (!o) throw new Error('لم يتم العثور على طلب مطابق لهذه البيانات');
+      return { type: 'order', record: o };
+    }
+
+    if (pathname === '/api/contact' && method === 'POST') {
+      return { ok: true, id: Date.now() };
+    }
+
+    return { ok: true };
+  }
+
   async function api(url, options = {}) {
+    if (window.__STATIC_STORE_DATA__) {
+      return handleStaticApi(url, options);
+    }
     const res = await fetch(url, {
       headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
       ...options,
