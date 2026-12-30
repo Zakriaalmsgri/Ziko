@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zakriaalmsgri.github.io/Ziko/sitemap.xml

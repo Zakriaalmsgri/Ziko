@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="ubg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F3ED"/>
+      <stop offset="100%" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="ubody" x1="200" y1="50" x2="400" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#354B63"/>
+      <stop offset="100%" stop-color="#1E2D3D"/>
+    </linearGradient>
+    <filter id="shu" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#14181F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#ubg)"/>
+  <ellipse cx="300" cy="408" rx="135" ry="14" fill="#14181F" fill-opacity="0.09"/>
+  <g filter="url(#shu)">
+    <rect x="292" y="64" width="158" height="326" rx="26" fill="url(#ubody)"/>
+    <rect x="308" y="80" width="64" height="68" rx="16" fill="#233345" stroke="#4D6682" stroke-width="1.2"/>
+    <circle cx="328" cy="100" r="12" fill="#0B0E14" stroke="#7A93AE" stroke-width="2"/>
+    <circle cx="354" cy="116" r="12" fill="#0B0E14" stroke="#7A93AE" stroke-width="2"/>
+    <circle cx="328" cy="132" r="11" fill="#0B0E14" stroke="#7A93AE" stroke-width="2"/>
+  </g>
+  <g filter="url(#shu)">
+    <rect x="150" y="44" width="184" height="356" rx="28" fill="#13171E"/>
+    <rect x="158" y="52" width="168" height="340" rx="22" fill="#163859"/>
+    <path d="M158 240 C210 195, 270 270, 326 218 L326 392 L158 392 Z" fill="#1D5C75" fill-opacity="0.45"/>
+    <rect x="212" y="52" width="60" height="16" rx="6" fill="#13171E"/>
+    <rect x="214" y="380" width="56" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+</svg>

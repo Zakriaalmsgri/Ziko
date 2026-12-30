@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F4EF"/>
+      <stop offset="100%" stop-color="#EAE6DC"/>
+    </linearGradient>
+    <linearGradient id="tiFrame" x1="210" y1="60" x2="430" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8B1A5"/>
+      <stop offset="50%" stop-color="#8C857A"/>
+      <stop offset="100%" stop-color="#69635A"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="226" y1="74" x2="414" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="48%" stop-color="#0E4A6D"/>
+      <stop offset="100%" stop-color="#1E6F78"/>
+    </linearGradient>
+    <linearGradient id="darkPhone" x1="410" y1="110" x2="610" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B303A"/>
+      <stop offset="100%" stop-color="#171A21"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#14181F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="560" rx="28" fill="url(#bg)"/>
+  <ellipse cx="410" cy="495" rx="250" ry="26" fill="#14181F" fill-opacity="0.09"/>
+  <!-- Back phone -->
+  <g filter="url(#softShadow)">
+    <rect x="420" y="106" width="194" height="390" rx="30" fill="url(#darkPhone)"/>
+    <rect x="425" y="111" width="184" height="380" rx="26" stroke="#474E5D" stroke-width="1.5"/>
+    <!-- Camera island -->
+    <rect x="442" y="130" width="76" height="84" rx="18" fill="#1F242D" stroke="#3B4252" stroke-width="1.2"/>
+    <circle cx="465" cy="154" r="14" fill="#0B0E14" stroke="#4C566A" stroke-width="2"/>
+    <circle cx="465" cy="154" r="6" fill="#1D4E73"/>
+    <circle cx="497" cy="172" r="14" fill="#0B0E14" stroke="#4C566A" stroke-width="2"/>
+    <circle cx="497" cy="172" r="6" fill="#1A4261"/>
+    <circle cx="465" cy="192" r="12" fill="#0B0E14" stroke="#4C566A" stroke-width="2"/>
+    <circle cx="498" cy="145" r="5" fill="#E8D8B5"/>
+    <!-- Subtle back crest -->
+    <circle cx="517" cy="300" r="18" stroke="#3B4252" stroke-width="1.5" opacity="0.5"/>
+  </g>
+  <!-- Front flagship phone -->
+  <g filter="url(#softShadow)">
+    <rect x="200" y="54" width="232" height="444" rx="36" fill="url(#tiFrame)"/>
+    <rect x="206" y="60" width="220" height="432" rx="31" fill="#121418"/>
+    <rect x="214" y="68" width="204" height="416" rx="25" fill="url(#screenGrad)"/>
+    <!-- Subtle abstract display waves -->
+    <path d="M214 270 C275 210, 345 325, 418 245 L418 484 L214 484 Z" fill="#0A344D" fill-opacity="0.45"/>
+    <path d="M214 340 C285 295, 340 390, 418 330 L418 484 L214 484 Z" fill="#082436" fill-opacity="0.5"/>
+    <!-- Dynamic notch -->
+    <rect x="282" y="80" width="68" height="19" rx="9.5" fill="#090B0E"/>
+    <circle cx="332" cy="89.5" r="4" fill="#1A2C42"/>
+    <!-- Home bar -->
+    <rect x="278" y="471" width="76" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+  <!-- Compact Earbuds Case beside phone -->
+  <g filter="url(#softShadow)">
+    <rect x="92" y="346" width="124" height="114" rx="32" fill="#FFFFFF" stroke="#DCD8CE" stroke-width="1.5"/>
+    <line x1="94" y1="392" x2="214" y2="392" stroke="#E5E1D8" stroke-width="2"/>
+    <rect x="136" y="387" width="36" height="6" rx="3" fill="#D5D0C5"/>
+    <circle cx="154" cy="415" r="3.5" fill="#198754"/>
+  </g>
+  <!-- Compact GaN Charger Block -->
+  <g filter="url(#softShadow)">
+    <rect x="596" y="370" width="110" height="106" rx="22" fill="#FBFBF9" stroke="#D9D5CB" stroke-width="1.5"/>
+    <rect x="631" y="395" width="40" height="14" rx="7" fill="#1B212C"/>
+    <rect x="631" y="421" width="40" height="14" rx="7" fill="#1B212C"/>
+    <rect x="640" y="399" width="22" height="6" rx="3" fill="#C86D2D"/>
+  </g>
+</svg>

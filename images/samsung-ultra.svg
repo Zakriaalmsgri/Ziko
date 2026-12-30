@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F4F7"/>
+      <stop offset="100%" stop-color="#E4E8EE"/>
+    </linearGradient>
+    <linearGradient id="sframe" x1="170" y1="45" x2="380" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C4452"/>
+      <stop offset="100%" stop-color="#1E232B"/>
+    </linearGradient>
+    <linearGradient id="sscr" x1="170" y1="50" x2="340" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D4A"/>
+      <stop offset="50%" stop-color="#135E7A"/>
+      <stop offset="100%" stop-color="#D97A38"/>
+    </linearGradient>
+    <filter id="sh2" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#14181F" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#sbg)"/>
+  <ellipse cx="300" cy="408" rx="145" ry="14" fill="#14181F" fill-opacity="0.09"/>
+  <!-- Back phone -->
+  <g filter="url(#sh2)">
+    <rect x="296" y="56" width="166" height="334" rx="12" fill="url(#sframe)"/>
+    <rect x="301" y="61" width="156" height="324" rx="9" fill="#2A303B"/>
+    <!-- Vertical camera array -->
+    <circle cx="328" cy="92" r="13" fill="#0B0E14" stroke="#6E7889" stroke-width="2"/>
+    <circle cx="328" cy="126" r="13" fill="#0B0E14" stroke="#6E7889" stroke-width="2"/>
+    <circle cx="328" cy="160" r="13" fill="#0B0E14" stroke="#6E7889" stroke-width="2"/>
+    <circle cx="358" cy="109" r="8" fill="#0B0E14" stroke="#6E7889" stroke-width="1.5"/>
+    <circle cx="358" cy="134" r="4" fill="#EFE2C2"/>
+  </g>
+  <!-- Front screen (sharp ultra corners) -->
+  <g filter="url(#sh2)">
+    <rect x="144" y="44" width="188" height="358" rx="12" fill="#1B2028"/>
+    <rect x="150" y="50" width="176" height="346" rx="8" fill="url(#sscr)"/>
+    <circle cx="238" cy="64" r="4.5" fill="#0B0D11"/>
+    <path d="M150 280 Q238 220 326 270 L326 396 L150 396 Z" fill="#0B2239" fill-opacity="0.4"/>
+  </g>
+  <!-- Stylus -->
+  <g filter="url(#sh2)">
+    <rect x="480" y="138" width="12" height="240" rx="5" fill="#20252E"/>
+    <rect x="483" y="128" width="6" height="12" rx="3" fill="#C86D2D"/>
+  </g>
+</svg>
